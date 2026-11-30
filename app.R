@@ -80,9 +80,9 @@ filter_result_sets <- function(result_sets, ds, sc, cd) {
 }
 
 ui_body <- bs4Dash::bs4DashBody(
-  shiny::h1("NHP Model Results"),
+  shiny::h1("OpenPlan Hospital Demand Model: Outputs Selection"),
   bs4Dash::box(
-    title = "Make selections",
+    title = "Select a scenario",
     collapsible = FALSE,
     width = 6,
     shiny::selectInput("dataset", "Dataset", NULL),
@@ -91,14 +91,24 @@ ui_body <- bs4Dash::bs4DashBody(
     shiny::uiOutput("view_results")
   ),
   bs4Dash::box(
-    title = "Notes",
+    title = "About",
     collapsible = FALSE,
     width = 6,
     htmltools::p(
-      "Further information about the model and these results can be found on the",
+      "The OpenPlan hospital demand model outputs app lets you see and download",
+      "results for a particular scenario that has been run through the model.",
+      "Above, you must select the unique combination of name and model run",
+      "time for your scenario, then click the 'View Results' button."
+    ),
+    htmltools::p(
+      "Note: the 'OpenPlan hospital demand model' was previously referred to",
+      "as the 'NHP demand model'."
+    ),
+    htmltools::p(
+      "Further information about the model and results can be found in the",
       htmltools::a(
         href = "https://connect.strategyunitwm.nhs.uk/nhp/project_information",
-        "model project information site."
+        "OpenPlan hospital demand model documentation."
       )
     )
   )
@@ -174,7 +184,7 @@ server <- function(input, output, session) {
           lubridate::with_tz() |>
           format("%d/%m/%Y %H:%M:%S"),
         create_datetime_label = glue::glue(
-          "{.data[['create_datetime_dt']]} ({.data[['app_version']]})",
+          "{.data[['create_datetime_dt']]} ({.data[['app_version']]})"
         )
       ) |>
       dplyr::select(create_datetime_label, create_datetime) |>
@@ -239,7 +249,7 @@ server <- function(input, output, session) {
 shiny::shinyApp(
   shiny::tagList(
     shiny::tags$head(
-      shiny::tags$title("NHP: Outputs Selection")
+      shiny::tags$title("OpenPlan Hospital Demand Model: Outputs Selection")
     ),
     ui
   ),
