@@ -95,10 +95,10 @@ ui_body <- bs4Dash::bs4DashBody(
     collapsible = FALSE,
     width = 6,
     htmltools::p(
-      "Further information about the model and these results can be found on the",
+      "Further information about the model and these results can be found in the",
       htmltools::a(
         href = "https://connect.strategyunitwm.nhs.uk/nhp/project_information",
-        "model project information site."
+        "OpenPlan hospital demand model documentation."
       )
     )
   )
