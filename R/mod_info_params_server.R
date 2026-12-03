@@ -9,8 +9,8 @@ mod_info_params_server <- function(id, selected_data) {
 
     # params
 
-    output$params_demographic_adjustment <- gt::render_gt({
-      info_params_table_demographic_adjustment(params_data())
+    output$variant_demographic_adjustment <- shiny::renderText({
+      params_data()[["demographic_adjustment"]][["variant"]]
     })
 
     output$params_baseline_adjustment <- gt::render_gt({
@@ -37,6 +37,14 @@ mod_info_params_server <- function(id, selected_data) {
       info_params_table_expat_repat_adjustment(params_data(), "repat_nonlocal")
     })
 
+    output$variant_non_demographic_adjustment <- shiny::renderText({
+      params_data()[["non-demographic_adjustment"]][["variant"]]
+    })
+
+    output$value_type_non_demographic_adjustment <- shiny::renderText({
+      params_data()[["non-demographic_adjustment"]][["value-type"]]
+    })
+
     output$params_non_demographic_adjustment <- gt::render_gt({
       info_params_table_non_demographic_adjustment(params_data())
     })
@@ -47,16 +55,6 @@ mod_info_params_server <- function(id, selected_data) {
 
     output$params_efficiencies <- gt::render_gt({
       info_params_table_efficiencies(params_data())
-    })
-
-    # NDG
-
-    output$variant_non_demographic_adjustment <- shiny::renderText({
-      params_data()[["non-demographic_adjustment"]][["variant"]]
-    })
-
-    output$value_type_non_demographic_adjustment <- shiny::renderText({
-      params_data()[["non-demographic_adjustment"]][["value-type"]]
     })
   })
 }
