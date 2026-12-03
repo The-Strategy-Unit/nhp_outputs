@@ -112,17 +112,6 @@ test_that("info_params_tables generated validation errors if no params provided"
   )
 })
 
-test_that("info_params_table_demographic_adjustment creates table correctly", {
-  p <- get_sample_params()
-
-  set.seed(1)
-  expect_snapshot(
-    gt::as_raw_html(
-      info_params_table_demographic_adjustment(p)
-    )
-  )
-})
-
 test_that("info_params_table_baseline_adjustment creates table correctly", {
   p <- get_sample_params()
 

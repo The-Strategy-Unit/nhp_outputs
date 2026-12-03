@@ -31,7 +31,10 @@
             </div>
           </div>
           <div class="card-body">
-            <div id="id-params_demographic_adjustment" class="shiny-html-output"></div>
+            <p>
+              Variant:
+              <span id="id-variant_demographic_adjustment" class="shiny-text-output"></span>
+            </p>
           </div>
         </div>
         <script type="application/json">{"title":"Demographic factors","solidHeader":true,"width":12,"collapsible":true,"closable":false,"maximizable":false,"gradient":false}</script>
