@@ -57,13 +57,7 @@ info_params_fix_data <- function(df) {
 }
 
 info_params_table_baseline_adjustment <- function(p) {
-  baseline_adjustment <- local({
-    x <- p[["baseline_adjustment"]]
-    if (!is.null(x[["aae"]])) {
-      x[["aae"]] <- purrr::map(x[["aae"]], \(.x) list(Other = .x))
-    }
-    return(x)
-  })
+  baseline_adjustment <- p[["baseline_adjustment"]]
 
   shiny::validate(
     shiny::need(baseline_adjustment, "No parameters provided")
