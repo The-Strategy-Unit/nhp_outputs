@@ -771,8 +771,12 @@
       }
     },
     "aae": {
-      "ambulance": 1.0,
-      "walk-in": 1.0
+      "walk-in": {
+        "Other": 1.0
+      },
+      "ambulance": {
+        "Other": 1.0
+      }
     }
   },
   "waiting_list_adjustment": {
