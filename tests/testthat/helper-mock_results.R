@@ -102,7 +102,7 @@ mock_results <- function(sites = c("AAA01", "AAA02"), n_runs = 3) {
   params <- yyjsonr::read_json_file(app_sys("sample_params.json")) |>
     patch_params()
 
-  list(params = params, population_variants = list(), results = results)
+  list(params = params, results = results)
 }
 
 # Mimic a model run that returned no A&E activity
