@@ -47,28 +47,23 @@ get_results_from_azure <- function(directory) {
   container <- azkit::get_container(Sys.getenv("AZ_STORAGE_CONTAINER"))
 
   params_file <- file.path(directory, "params.json")
-  variants_file <- file.path(directory, "variants.json")
-
   params <- azkit::read_azure_json(container, params_file) |> patch_params()
-  population_variants <- azkit::read_azure_json(container, variants_file)
   results <- reskit::read_results_parquet_files(container, directory)
 
-  dplyr::lst(params, population_variants, results)
+  dplyr::lst(params, results)
 }
 
 get_results_from_local <- function(directory = "inst/sample_results") {
   params_file <- file.path(directory, "params.json")
-  variants_file <- file.path(directory, "variants.json")
   parquet_files <- list.files(directory, "\\.parquet$", full.names = TRUE)
   results_names <- tools::file_path_sans_ext(basename(parquet_files))
 
   params <- patch_params(yyjsonr::read_json_file(params_file))
-  population_variants <- yyjsonr::read_json_file(variants_file)
   results <- parquet_files |>
     purrr::map(arrow::read_parquet) |>
     purrr::set_names(results_names)
 
-  dplyr::lst(params, population_variants, results)
+  dplyr::lst(params, results)
 }
 
 get_user_allowed_datasets <- function(groups) {
@@ -144,12 +139,6 @@ get_model_core_activity <- function(r, sites) {
     trust_site_aggregation(sites)
 }
 
-get_variants <- function(r) {
-  r$population_variants |>
-    utils::tail(-1) |>
-    tibble::enframe("model_run", "variant")
-}
-
 get_model_run_distribution <- function(r, pod, measure, sites) {
   filtered_results <- r$results$default |>
     dplyr::filter(
@@ -170,7 +159,6 @@ get_model_run_distribution <- function(r, pod, measure, sites) {
       )
     ) |>
     tidyr::unnest("model_runs") |>
-    dplyr::inner_join(get_variants(r), by = "model_run") |>
     trust_site_aggregation(sites)
 }
 
