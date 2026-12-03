@@ -55,10 +55,6 @@ param_tables_to_list <- function(params) {
     info_params_table_baseline_adjustment
   )
 
-  possibly_table_demographic_adjustment <- purrr::possibly(
-    info_params_table_demographic_adjustment
-  )
-
   possibly_table_waiting_list_adjustment <- purrr::possibly(
     info_params_table_waiting_list_adjustment
   )
@@ -79,7 +75,9 @@ param_tables_to_list <- function(params) {
 
   params_list <- list(
     "Baseline adjustment" = possibly_table_baseline_adjustment(params),
-    "Demographic adjustment" = possibly_table_demographic_adjustment(params),
+    "Demographic adjustment" = list(
+      "Variant" = params[["demographic_adjustment"]][["variant"]]
+    ),
     "Waiting list adjustment" = list(
       "Table" = possibly_table_waiting_list_adjustment(params)
     ),
