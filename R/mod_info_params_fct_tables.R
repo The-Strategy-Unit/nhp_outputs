@@ -56,30 +56,8 @@ info_params_fix_data <- function(df) {
     fix_strategy()
 }
 
-info_params_table_demographic_adjustment <- function(p) {
-  demographic_adjustment <- p[["demographic_adjustment"]]
-
-  shiny::validate(
-    shiny::need(demographic_adjustment, "No parameters provided")
-  )
-
-  demographic_adjustment |>
-    purrr::pluck("variant_probabilities") |>
-    unlist() |>
-    tibble::enframe("variant", "value") |>
-    gt::gt("variant") |>
-    gt::fmt_percent("value") |>
-    gt_theme()
-}
-
 info_params_table_baseline_adjustment <- function(p) {
-  baseline_adjustment <- local({
-    x <- p[["baseline_adjustment"]]
-    if (!is.null(x[["aae"]])) {
-      x[["aae"]] <- purrr::map(x[["aae"]], \(.x) list(Other = .x))
-    }
-    return(x)
-  })
+  baseline_adjustment <- p[["baseline_adjustment"]]
 
   shiny::validate(
     shiny::need(baseline_adjustment, "No parameters provided")

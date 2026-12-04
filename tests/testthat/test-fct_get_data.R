@@ -5,7 +5,7 @@ test_that("get_results_from_azure returns data from azure", {
   skip_on_ci()
   # arrange
   m0 <- mock("container")
-  m1 <- mock("raw_params", "raw_variants")
+  m1 <- mock("raw_params")
   m2 <- mock("patched_params")
   m3 <- mock("results_data")
   stub(get_results_from_azure, "azkit::get_container", m0)
@@ -21,19 +21,17 @@ test_that("get_results_from_azure returns data from azure", {
 
   # assert
   expect_called(m0, 1)
-  expect_called(m1, 2)
+  expect_called(m1, 1)
   expect_called(m2, 1)
   expect_called(m3, 1)
   expect_args(m0, 1, "container")
   expect_args(m1, 1, "container", file.path("dir", "params.json"))
-  expect_args(m1, 2, "container", file.path("dir", "variants.json"))
   expect_args(m2, 1, "raw_params")
   expect_args(m3, 1, "container", "dir")
   expect_equal(
     actual,
     list(
       params = "patched_params",
-      population_variants = "raw_variants",
       results = "results_data"
     )
   )
@@ -41,7 +39,7 @@ test_that("get_results_from_azure returns data from azure", {
 
 test_that("get_results_from_local returns data from local storage", {
   # arrange
-  m1 <- mock("raw_params", "raw_variants")
+  m1 <- mock("raw_params")
   m2 <- mock("patched_params")
   m3 <- mock(c("file/a.parquet", "file/b.parquet"))
   m4 <- mock("parquet_data_a", "parquet_data_b")
@@ -54,12 +52,11 @@ test_that("get_results_from_local returns data from local storage", {
   actual <- get_results_from_local("file")
 
   # assert
-  expect_called(m1, 2)
+  expect_called(m1, 1)
   expect_called(m2, 1)
   expect_called(m3, 1)
   expect_called(m4, 2)
   expect_args(m1, 1, file.path("file", "params.json"))
-  expect_args(m1, 2, file.path("file", "variants.json"))
   expect_args(m2, 1, "raw_params")
   expect_args(m3, 1, "file", "\\.parquet$", full.names = TRUE)
   expect_args(m4, 1, "file/a.parquet")
@@ -68,7 +65,6 @@ test_that("get_results_from_local returns data from local storage", {
     actual,
     list(
       params = "patched_params",
-      population_variants = "raw_variants",
       results = list(a = "parquet_data_a", b = "parquet_data_b")
     )
   )
@@ -217,24 +213,9 @@ test_that("get_model_core_activity gets the results", {
   expect_args(m, 1, expected, "a")
 })
 
-test_that("get_variants gets the results", {
-  r <- list(
-    population_variants = c("a", "b", "c")
-  )
-
-  actual <- get_variants(r)
-
-  expect_equal(actual, tibble::tibble(model_run = 1:2, variant = c("b", "c")))
-})
-
 test_that("get_model_run_distribution gets the results", {
   m <- mock("tsa")
   stub(get_model_run_distribution, "trust_site_aggregation", m)
-  stub(
-    get_model_run_distribution,
-    "get_variants",
-    tibble::tibble(model_run = 1:3, variant = c("a", "a", "b"))
-  )
 
   r <- list(
     results = list(
@@ -249,10 +230,10 @@ test_that("get_model_run_distribution gets the results", {
   )
 
   expected <- tibble::tribble(
-    ~sitetret, ~baseline, ~principal, ~model_run, ~value, ~variant,
-    "a", 100, 110, 1, 100, "a",
-    "a", 100, 110, 2, 200, "a",
-    "a", 100, 110, 3, 300, "b"
+    ~sitetret, ~baseline, ~principal, ~model_run, ~value,
+    "a", 100, 110, 1, 100,
+    "a", 100, 110, 2, 200,
+    "a", 100, 110, 3, 300
   )
 
   actual <- get_model_run_distribution(r, "a", "a", "a")

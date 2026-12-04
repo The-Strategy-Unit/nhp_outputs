@@ -26,7 +26,13 @@ mod_info_params_ui <- function(id) {
       title = "Demographic factors",
       collapsed = TRUE,
       width = 12,
-      shiny::htmlOutput(ns("params_demographic_adjustment"))
+      shiny::tags$p(
+        "Variant:",
+        shiny::textOutput(
+          ns("variant_demographic_adjustment"),
+          inline = TRUE
+        )
+      )
     ),
     bs4Dash::box(
       title = "Baseline adjustment",
